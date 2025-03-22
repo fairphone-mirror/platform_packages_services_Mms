@@ -299,9 +299,11 @@ public class MmsNetworkManager {
                 .setNetworkSpecifier(new TelephonyNetworkSpecifier.Builder()
                         .setSubscriptionId(mSubId).build());
 
+        //[BUG]-Modify-Begin by shaopan.tang 2025-03-22 FPS-1445 secondary SIM unable to send MMS
+        // No TRANSPORT_SATELLITE support
         // With Satellite internet support, add satellite transport with restricted capability to
         // support mms over satellite network
-        builder.removeCapability(NetworkCapabilities.NET_CAPABILITY_NOT_RESTRICTED);
+        /*builder.removeCapability(NetworkCapabilities.NET_CAPABILITY_NOT_RESTRICTED);
         try {
             // TODO: b/331622062 remove the try/catch
             builder.addTransportType(NetworkCapabilities.TRANSPORT_SATELLITE);
@@ -309,7 +311,8 @@ public class MmsNetworkManager {
                     .NET_CAPABILITY_NOT_BANDWIDTH_CONSTRAINED);
         } catch (IllegalArgumentException exception) {
             LogUtil.e("TRANSPORT_SATELLITE or NOT_BANDWIDTH_CONSTRAINED is not supported.");
-        }
+        }*/
+        //[BUG]-Modify-End by shaopan.tang
         mNetworkRequest = builder.build();
 
         mNetworkReleaseTask = new Runnable() {
